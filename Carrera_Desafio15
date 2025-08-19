@@ -1,0 +1,122 @@
+Vahículo
+package carreravehiculos;
+
+// Clase abstracta Vehiculo
+public abstract class Vehiculo {
+    private String nombre;
+    private int distanciaRecorrida;
+
+    public Vehiculo(String nombre) {
+        this.nombre = nombre;
+        this.distanciaRecorrida = 0;
+    }
+
+    // Método abstracto que las subclases deben implementar
+    public abstract void avanzar();
+
+    // Métodos concretos para obtener y actualizar la distancia
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getDistanciaRecorrida() {
+        return distanciaRecorrida;
+    }
+
+    public void setDistanciaRecorrida(int distancia) {
+        this.distanciaRecorrida = distancia;
+    }
+}
+
+Auto
+package carreravehiculos;
+
+import java.util.Random;
+
+// Subclase Auto
+public class Auto extends Vehiculo {
+    public Auto(String nombre) {
+        super(nombre);
+    }
+
+    @Override
+    public void avanzar() {
+        Random random = new Random();
+        // Los autos avanzan entre 10 y 20 km
+        int avance = random.nextInt(11) + 10;
+        setDistanciaRecorrida(getDistanciaRecorrida() + avance);
+        System.out.println(getNombre() + " (Auto) ha avanzado " + avance + " km.");
+    }
+}
+
+Moto
+
+package carreravehiculos;
+
+import java.util.Random;
+
+// Subclase Moto
+public class Moto extends Vehiculo {
+    public Moto(String nombre) {
+        super(nombre);
+    }
+
+    @Override
+    public void avanzar() {
+        Random random = new Random();
+        // Las motos avanzan entre 15 y 25 km
+        int avance = random.nextInt(11) + 15;
+        setDistanciaRecorrida(getDistanciaRecorrida() + avance);
+        System.out.println(getNombre() + " (Moto) ha avanzado " + avance + " km.");
+    }
+}
+
+Carrera (Principal)
+
+package carreravehiculos;
+
+// Clase principal Carrera
+public class Carrera {
+    public static void main(String[] args) {
+        final int RONDAS = 5;
+
+        // Arreglo polimórfico de tipo Vehiculo
+        Vehiculo[] competidores = new Vehiculo[4];
+        competidores[0] = new Auto("Ferrari");
+        competidores[1] = new Moto("Yamaha");
+        competidores[2] = new Auto("Ford Mustang");
+        competidores[3] = new Moto("Kawasaki");
+
+        System.out.println("¡Comienza la carrera!");
+        System.out.println("----------------------");
+
+        // Simulación de las rondas
+        for (int i = 1; i <= RONDAS; i++) {
+            System.out.println("\n--- Ronda " + i + " ---");
+            for (Vehiculo v : competidores) {
+                // Polimorfismo en acción: cada objeto llama a su propio método avanzar()
+                v.avanzar();
+            }
+        }
+
+        System.out.println("\n----------------------");
+        System.out.println("¡Carrera finalizada!");
+        System.out.println("----------------------");
+
+        // Determinar el ganador
+        Vehiculo ganador = competidores[0];
+        for (int i = 1; i < competidores.length; i++) {
+            if (competidores[i].getDistanciaRecorrida() > ganador.getDistanciaRecorrida()) {
+                ganador = competidores[i];
+            }
+        }
+
+        // Mostrar resultados
+        System.out.println("\nResultados finales:");
+        for (Vehiculo v : competidores) {
+            System.out.println(v.getNombre() + " recorrió un total de " + v.getDistanciaRecorrida() + " km.");
+        }
+
+        System.out.println("\n🎉 El ganador es: " + ganador.getNombre() + " con " + ganador.getDistanciaRecorrida() + " km recorridos.");
+    }
+}
